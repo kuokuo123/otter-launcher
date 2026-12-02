@@ -15,6 +15,11 @@ let
       options.programs.otter-launcher = {
         enable = lib.mkEnableOption "otter-launcher";
 
+        package = lib.mkOption {
+          type = lib.types.packages;
+          default = otter-launcher;
+        };
+
         settings = lib.mkOption {
           type = toml;
           default = { };
@@ -67,7 +72,7 @@ let
       };
 
       config = lib.mkIf cfg.enable {
-        home.packages = [ otter-launcher ];
+        home.packages = [ cfg.package ];
 
         xdg.configFile."otter-launcher/config.toml" = lib.mkIf (cfg.settings != { } || cfg.settingsExtra != "") {
           source =
