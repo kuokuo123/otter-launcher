@@ -74,7 +74,7 @@ let
 
       config = lib.mkIf cfg.enable {
         environment = {
-          systemPackages = [ package ];
+          systemPackages = [ cfg.package ];
 
           etc."otter-launcher/config.toml" = lib.mkIf (cfg.settings != { } || cfg.settingsExtra != "") {
             source =
