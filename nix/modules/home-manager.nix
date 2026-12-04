@@ -16,7 +16,7 @@ let
         enable = lib.mkEnableOption "otter-launcher";
 
         package = lib.mkOption {
-          type = lib.types.packages;
+          type = lib.types.package;
           default = otter-launcher;
         };
 
