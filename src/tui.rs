@@ -124,9 +124,8 @@ impl<'a> RenderCache<'a> {
                 Style::default()
                     .fg(parse_color(
                         cfg.interface.header_color.as_deref(),
-                        Color::Blue,
+                        Color::Reset,
                     ))
-                    .add_modifier(Modifier::BOLD),
             ),
             header_height,
             prompt: Paragraph::new(prompt_text).style(

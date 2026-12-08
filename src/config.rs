@@ -100,7 +100,7 @@ impl Config {
         self.interface.header.get_or_insert_with(|| "".to_owned());
         self.interface
             .header_color
-            .get_or_insert_with(|| "blue".to_owned());
+            .get_or_insert_with(|| "reset".to_owned());
         self.interface.prompt_sign.get_or_insert_with(|| "> ".to_owned());
         self.interface
             .prompt_sign_color
